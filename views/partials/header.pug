@@ -1,0 +1,14 @@
+header.hero(style=`background-image:url("${image}")`) 
+    nav.navigation 
+        a.logo(href="/") Logo
+        .nav-links
+            a.link(href="/") Home
+            a.link(href="/about") About
+            a.link(href="#") Contact
+    .hero-content 
+        .hero-title-container 
+        - let desc = description && (description.length > 65?description.substr(0,65)+'...':description)
+            h1.hero-title=title 
+        p=description && desc
+        if link
+            a.primary-btn(href=link.ref)=link.text

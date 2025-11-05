@@ -1,0 +1,15 @@
+extends ../layouts/layout.pug
+block content
+    .container 
+        each post in posts 
+            -let desc = post.content.length > 30?post.content.substr(0,30)+'...':post.content
+            -let heading = post.subject.length > 27? post.subject.substr(0,27)+'...':post.subject
+            a(href=`post/${post.id}`)
+                div.post
+                    div.post-image-container
+                        img.post-image(src=post.image alt="images")
+                    div.content 
+                        h3.post-title=heading
+                        p.post-desc=desc
+                        span.p-see see more
+                    
